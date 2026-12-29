@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双闸港 · 航道沙盘</title>
+<link rel="stylesheet" href="shore.css">
+<style>aside p{color:#bdd9d6;font-size:14px;line-height:1.75;margin:0}#report{font-size:15px;letter-spacing:.12em;color:#ffd36e}label{display:block;font-size:14px;margin:10px 0}input{width:100%;accent-color:#ffcd71}aside{min-width:0}@media(max-width:870px){section>aside{display:block}}</style>
+<main><header><h1>航道沙盘 <span>Weir</span></h1><b id="tech"></b></header>
+<section><article><div id="chart"></div></article>
+<aside><div class="line"><b id="which"></b><button id="gate">切换拦闸</button></div>
+<label>预览潮次<input id="w" type="range" min="1" max="7" value="1"></label>
+<div id="report"></div>
+<label id="val" for="distance"></label><input id="distance" type="range" min="0" max="887" value="193">
+<p>拖动里程，同步查看两条航道的中心线位置。沙盘只放两艘示意船和三类样塔，不运行攻防。</p>
+<p>0 木舟　1 快艇　2 铁甲　3 旗舰<br>点号代表一个空船位。</p></aside></section>
+<footer><span>绘图区 720 × 450 · 每秒 30 步 · 核对起始数据后按题面开发</span></footer></main>
+<script src="lib/three.min.js"></script><script src="port.js"></script><script src="harbour.js"></script>
+<script>
+const $=s=>document.getElementById(s),view=Harbour.stage($('chart'))
+$('tech').textContent=view.mode
+let gate=0
+function render(){
+ let i=Number($('w').value)-1,d=Number($('distance').value)
+ let [delay,n,s]=Port.tides[i],q=Port.list(i)
+ $('val').textContent='船队里程 '+d+' / 887'
+ $('which').textContent='第 '+(i+1)+' 潮 · '+(gate?'南':'北')+'闸'
+ $('report').innerHTML='北 '+n+'<br>南 '+s+'<br>'+q.length+' 艘 · 间隔 '+delay+' 步'
+ let slot=Array(9).fill(null);[0,4,8].forEach((v,k)=>slot[v]={k,lv:1,dir:0})
+ view.draw({gate,slot,fx:[],enemies:[0,1].map(l=>{let k=q.find(a=>a.l===l).k;return {k,hp:Port.fleet[k].hp,pos:Port.position(l,d)}})})
+}
+$('w').oninput=$('distance').oninput=render;$('gate').onclick=()=>{gate=1-gate;render()};render()
+</script></html>

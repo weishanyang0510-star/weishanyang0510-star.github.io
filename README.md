@@ -1,49 +1,35 @@
-# Inkfinch / Lab
+# 双闸港 · Weir
 
-[English homepage](https://weishanyang0510-star.github.io/?lang=en) · [中文主页](https://weishanyang0510-star.github.io/?lang=zh) · [Agent guide / 协作指南](AGENTS.md) · [Manifest / 角色清单](agents.json)
+Three.js 困难级塔防开发题，第 06211 题。灯塔只能承受十点损伤。每一潮有两支船队，你只有一道拦闸能用。把快速的船和装甲舰拦在一起，就有机会用一枚深雷同时击中它们。
 
-A personal lab for building small software tools and interactive experiments with AI. Each public project gives visitors a way to try the idea and inspect how it works.
+## 现在就玩
 
-一个用 AI 制作轻量工具和交互实验的个人实验室。每个公开项目都提供实际体验和检查实现的入口。
+解压整个 ZIP，用 Chrome 打开 [港口](reference/index.html)。第一潮选 5 号深雷、8 号鱼叉，再迎击。下一潮开始前可以换闸、补塔、升级或拆除。位置上的圈表示射程，船头上方显示剩余耐久。拦闸以浅黄色横线标出。点击北闸或南闸按钮切换线路。七潮后灯塔耐久大于零即胜。
 
-## Projects / 公开作品
-
-- **[FreightLint](https://weishanyang0510-star.github.io/freightlint/)** · [Source / 源码](https://github.com/weishanyang0510-star/freightlint)<br>
-  Run the built-in sample to find a duplicate shipment and an invalid date. Check CSV files locally in the browser or with the Node.js CLI.<br>
-  点击「试试问题示例」，找到重复运单和无效日期。浏览器和 Node.js 命令行都支持本地检查。
-- **[PERMA Frostline / 霜线营地](https://github.com/weishanyang0510-star/perma-frostline)**<br>
-  Download and unzip the repository. Open `reference/index.html` in Chrome to plan a settlement and inspect incoming storms offline.<br>
-  下载并完整解压仓库，用 Chrome 打开 `reference/index.html`，离线规划营地、查看风暴预报。
-
-## For agents / 给 Agent 的入口
-
-Read [agents.json](https://weishanyang0510-star.github.io/agents.json) first. Use `roles` to select a proposed collaborator, `interface` to locate the files, `workflow.transitions` to check the next state and `permissions` to identify actions needing separate approval. Resolve relative paths against `home`.
-
-先读 [agents.json](agents.json)。按 `roles` 选择建议协作者，按 `interface` 找到交接与验收文件，用 `workflow.transitions` 核对状态转换，用 `permissions` 确认哪些操作需要另行批准。以 `home` 为基准解析相对路径。
-
-Muse can draft a sourced brief, Antigravity can prototype an interaction and Codex can implement and test it. These are suggested roles. Check actual access in each session. The human owner sets scope, reviews the evidence and approves any publication separately.
-
-建议由 Muse 整理资料和需求，Antigravity 制作交互原型，Codex 实现与测试。实际可用工具和权限要在当次会话确认。负责人确定范围、核对证据，并另行批准发布。
-
-| Record / 记录 | JSON Schema 2020-12 | Synthetic example / 合成示例 |
+| 操作 | 键盘 | 鼠标或触摸 |
 | --- | --- | --- |
-| Handoff / 交接 | [handoff.schema.json](schemas/handoff.schema.json) | [handoff.json](examples/handoff.json) |
-| Owner review / 人工验收 | [acceptance.schema.json](schemas/acceptance.schema.json) | [acceptance.json](examples/acceptance.json) |
+| 选塔位 | 数字 1 到 9 | 点编号 |
+| 建造鱼叉、深雷、霜笛 | A、B、C | 选空位后点塔名 |
+| 升级、拆除、换闸 | U、X、G | 点管理按钮 |
+| 迎击、暂停、继续、终局重开 | 空格 | 点黄色主按钮 |
+| 倍速、声音、途中重开 | Tab 选中后按 Enter | 点底栏，途中重开须再点确认 |
 
-The [guide](AGENTS.md) explains blocked work, revision requests, cross-record checks and authority. Only public materials and fictional examples belong here. Keep real handoffs out of the repository.
+## 如何出题
 
-[协作指南](AGENTS.md) 说明如何处理阻塞、退回修改、跨记录核对和授权。本仓库只放公开资料与虚构示例，真实交接记录不入库。
+发给开发者 [原始需求](BRIEF.md) 与整个 [起始工程](starter/index.html)。其余内容保留给验收方。起始工程含可独立运行的沙盘和美术资产，只展示航线及数值。成品在 reference，操作脚本和测试在 qa，实测输出在 evidence。另附 [试玩评分](PLAYTEST.md)、[制作和调试记录](DESIGN.md) 及 [授权与依赖](RIGHTS.md)。
 
-**Available today / 当前可用**<br>
-Static files over HTTP GET and manual handoffs. No task storage or execution API. Web subscriptions do not confer API access. Automatic routing is a proposal only.<br>
-通过 HTTP GET 读取静态文件，由人手动交接。本站不保存任务，也不提供执行 API。网页订阅不等于 API 权限，自动派单仍在规划中。
+## 复测
 
-## Preview and check / 预览与检查
+实测为 macOS 26.5.1、Chrome 159.0.8154.113、Three.js 0.160.1。推荐 WebGL 2。禁用该接口时改用二维船只和塔位，规则相同。游戏无需网络、账号、服务端或构建。声音默认关，需 Web Audio。最高灯塔耐久在浏览器允许的情况下保存到本机。
 
-Open `index.html` directly or serve the repository root, for example with `python3 -m http.server 8000 --bind 127.0.0.1`. Visit `http://127.0.0.1:8000/`. Check both languages, keyboard navigation, narrow and wide layouts, project links and examples before publishing.
+解压后从项目根目录运行。前两步使用 shasum、Node.js 24.24.0。浏览器测试使用 Python 3.12.14、Playwright 1.66.1 和本机已安装的 Google Chrome。初次安装测试库可能需要联网。已有相应环境可以直接执行最后一项。
 
-直接打开 `index.html`，或在仓库根目录运行上面的命令预览。发布前检查双语切换、键盘导航、窄屏与宽屏、作品链接和合成示例。
+```sh
+shasum -a 256 -c SHA256SUMS
+node qa/check.cjs
+python3 -m venv .venv
+.venv/bin/python -m pip install playwright==1.66.1
+.venv/bin/python qa/browser.py
+```
 
-The site uses native HTML, CSS, JavaScript and original SVG illustrations. No build, external scripts, analytics or paid services. GitHub Pages serves the root of `main` with `.nojekyll`.
-
-网站使用原生 HTML、CSS、JavaScript 和原创 SVG 插画，无构建步骤、外部脚本、统计追踪或付费依赖。GitHub Pages 从 `main` 根目录发布，保留 `.nojekyll`。
+浏览器脚本离线运行，按固定时间间隔驱动绘制，通过实际页面控件输入。默认把复测记录放进 ui-results，也可在命令末尾指定输出目录。evidence 存放交付时的记录，复测不覆盖它。键鼠及浏览器模拟触摸均有录入脚本，未做实体手机测试。

@@ -1,0 +1,21 @@
+PASS 1 matching maps, graphics, dependencies and solution-free starter
+PASS 2 polyline corners and merge
+PASS 3 seven schedules and exact delayed arrivals
+PASS 4 opening funds, empty plot, no overdraft and no duplicate purchase
+PASS 5 one upgrade, per-tower floors and refunds
+PASS 6 active orders and pause lock all planning inputs
+PASS 7 one lane gate freezes for exactly 42 subsequent ticks
+PASS 8 progress priority and lower serial tie-break
+PASS 9 inclusive range, upgrade radius and cooldown
+PASS 10 armor, slow, pierce and expiry
+PASS 11 blast crosses paths, ignores armor and honors 52 inclusive
+PASS 12 killing hit credited only once, no overkill
+PASS 13 last-step rescue and terminal defeat on a simultaneous leak
+north [[1,681,10,71,8,0],[2,665,10,55,22,0],[3,908,10,66,36,0],[4,775,10,76,58,0],[5,1351,10,84,78,0],[6,747,10,124,104,0],[7,1572,10,160,134,0]]
+PASS 14 north opening clears every convoy
+south [[1,681,10,71,8,0],[2,637,10,55,22,0],[3,929,10,66,36,0],[4,731,10,76,58,0],[5,1260,10,84,78,0],[6,794,10,124,104,0],[7,1535,10,160,134,0]]
+PASS 15 south opening clears every convoy
+PASS 16 empty harbour falls to wave two
+PASS 17 changing only gate alters the fourth convoy
+PASS 18 classic offline scripts match serverless Node runs
+PASS total 18
