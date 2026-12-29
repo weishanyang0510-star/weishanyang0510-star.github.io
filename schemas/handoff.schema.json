@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weishanyang0510-star.github.io/schemas/handoff.schema.json",
+  "title": "Inkfinch handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "kind", "synthetic", "task_id", "revision", "previous_status", "status",
+    "from", "to", "goal", "constraints", "criteria", "next_action", "release_authorized"
+  ],
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "role": { "enum": ["owner", "muse", "antigravity", "codex"] }
+  },
+  "properties": {
+    "version": { "const": "1.0.0" },
+    "kind": { "const": "handoff" },
+    "synthetic": { "type": "boolean" },
+    "task_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "previous_status": { "enum": [null, "proposed", "in_progress", "blocked", "changes_requested"] },
+    "status": { "enum": ["proposed", "in_progress", "blocked", "in_review"] },
+    "from": { "$ref": "#/$defs/role" },
+    "to": { "$ref": "#/$defs/role" },
+    "goal": { "$ref": "#/$defs/text" },
+    "constraints": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "criteria": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]{0,47}$" },
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
+    "next_action": { "$ref": "#/$defs/text" },
+    "blocker": { "$ref": "#/$defs/text" },
+    "release_authorized": { "const": false }
+  },
+  "oneOf": [
+    { "properties": { "status": { "const": "proposed" }, "previous_status": { "const": null } } },
+    {
+      "properties": {
+        "status": { "const": "in_progress" },
+        "previous_status": { "enum": ["proposed", "blocked", "changes_requested"] }
+      }
+    },
+    {
+      "properties": { "status": { "const": "blocked" }, "previous_status": { "const": "in_progress" } },
+      "required": ["blocker"]
+    },
+    {
+      "properties": {
+        "status": { "const": "in_review" },
+        "previous_status": { "const": "in_progress" },
+        "to": { "const": "owner" }
+      }
+    }
+  ],
+  "if": { "properties": { "status": { "const": "blocked" } } },
+  "else": { "properties": { "blocker": false } }
+}

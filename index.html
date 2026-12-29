@@ -1,99 +1,166 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Inkfinch — a personal AI-assisted experiment portfolio. Explore open-source logistics tools and interactive software prototypes.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#10151d">
-<title>Inkfinch — AI field notes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151d'/%3E%3Cpath d='M15 42h16l14-20H29zM35 42h14' fill='none' stroke='%23dcfa7c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--ink:#0e131a;--canvas:#111922;--panel:#17222d;--paper:#edf1ec;--muted:#aab9bc;--line:#35444c;--acid:#d9f986;--teal:#a5e7e6;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-family:var(--sans);font-size:16px;background:var(--ink);color:var(--paper);scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0;min-width:280px}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--acid);outline-offset:4px}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.mono{font-family:var(--mono);letter-spacing:.075em;text-transform:uppercase;font-size:.75rem}.muted{color:var(--muted)}.skip{position:absolute;top:10px;left:10px;padding:12px;background:var(--acid);color:var(--ink);transform:translateY(-180%);z-index:10}.skip:focus{transform:none}header{border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.035em;font-size:1.25rem}.brand svg{width:36px;height:36px;background:var(--acid);border-radius:10px;padding:5px;color:var(--ink)}nav{display:flex;align-items:center;gap:26px;font-size:.9rem;color:var(--muted)}nav a:hover,.textlink:hover{color:var(--acid)}.lang{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:3px;gap:2px;background:var(--canvas)}.lang button{border:0;padding:7px 10px;background:transparent;color:var(--muted);border-radius:3px;font-size:.75rem;font-family:var(--mono)}.lang button[aria-pressed=true]{color:var(--ink);background:var(--acid);font-weight:750}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero-inner{padding:92px 0 72px;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(230px,.62fr);gap:64px;align-items:center}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(22,46,53,.18)),radial-gradient(ellipse at 94% 22%,rgba(165,231,230,.06),transparent 50%);pointer-events:none}.eyebrow{color:var(--acid);margin-bottom:24px;font-weight:700}.hero h1{font-size:clamp(3.15rem,6.6vw,6.1rem);line-height:.97;letter-spacing:-.075em;margin:0;max-width:760px;font-weight:720}.hero h1 span{display:block;color:var(--acid)}.hero p{font-size:1.15rem;line-height:1.7;color:var(--muted);max-width:610px;margin:30px 0 34px}.actions{display:flex;flex-wrap:wrap;gap:11px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;min-height:44px;border:1px solid var(--line);border-radius:7px;font-weight:650;font-size:.91rem}.btn.primary{background:var(--acid);color:var(--ink);border-color:var(--acid)}.btn.primary:hover{background:#f0ffb7}.btn.secondary:hover{background:var(--panel);border-color:var(--teal)}.terminal{border:1px solid #47606a;border-radius:10px;background:#131e27;box-shadow:0 18px 45px #060b11a0;overflow:hidden;min-width:0}.termbar{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);font-size:.74rem;color:var(--muted)}.termbar strong{color:var(--teal);font-weight:600}.terminal pre{font:clamp(.71rem,1.22vw,.88rem)/1.9 var(--mono);color:var(--muted);white-space:pre-wrap;margin:0;padding:22px 20px 27px;overflow-wrap:anywhere}.terminal .ok{color:var(--acid)}.terminal .cmd{color:var(--paper)}.terminal .dim{color:#8499a0}.terminal .rule{display:block;border-top:1px dashed var(--line);margin:12px 0}.footnote{padding:12px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);font-family:var(--mono)}
-.section{padding:76px 0}.section-head{display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:34px}.section-head .mono{color:var(--acid);margin-bottom:10px}.section h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.03;letter-spacing:-.055em;margin:0}.section-head p{margin:0;line-height:1.6;max-width:370px;color:var(--muted)}.feature{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--canvas);margin-bottom:18px;min-height:325px}.feature.reverse .visual{order:2}.content{padding:36px 38px;display:flex;flex-direction:column;justify-content:center;min-width:0}.tagrow{display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:0 0 15px;list-style:none}.tag{padding:4px 8px;border:1px solid #53666e;border-radius:4px;color:var(--teal);font:0.72rem var(--mono);line-height:1.4}.content h3{font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.05em;line-height:1.04;margin:0 0 14px}.content p{color:var(--muted);line-height:1.65;margin:0 0 22px;font-size:1rem}.content .actions{margin-top:5px}.visual{position:relative;display:grid;place-items:center;min-width:0;min-height:310px;overflow:hidden;padding:14px;background:#0f1922;border-right:1px solid var(--line)}.reverse .visual{border-right:0;border-left:1px solid var(--line)}.visual svg{width:100%;height:auto;max-height:340px;display:block}.visual figcaption{position:absolute;bottom:10px;left:16px;font-family:var(--mono);font-size:.69rem;color:#aabfc2;background:#101820e0;padding:4px 6px;border-radius:3px}.visual figure{margin:0;width:100%}
-.workflow{background:#141d23;border-block:1px solid var(--line)}.workflow .section{padding:68px 0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.step{padding:27px 22px 30px 0;position:relative}.step+.step{padding-left:24px;border-left:1px solid var(--line)}.step svg{width:34px;height:34px;stroke:var(--acid);fill:none;stroke-width:1.5;margin-bottom:22px}.step h3{margin:0 0 10px;letter-spacing:-.025em;font-size:1.3rem}.step p{margin:0;line-height:1.55;color:var(--muted);font-size:.94rem}.about{padding:68px 0;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:start}.about h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 20px}.about .mono{color:var(--acid);margin-bottom:12px}.about p{line-height:1.75;color:var(--muted);margin:0 0 18px}.about-right{padding:26px;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}.about-right h3{font-size:1.35rem;margin:0 0 12px}.about-right a{color:var(--teal);overflow-wrap:anywhere}.about-right a:hover{text-decoration:underline}.about-right p:last-child{margin-bottom:0}.footer{border-top:1px solid var(--line);padding:24px 0}.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.83rem}.bottom a:hover{color:var(--acid)}html:not([lang=zh-CN]) .zh{display:none}html[lang=zh-CN] .en{display:none}html[lang=zh-CN] .zh{display:initial}html[lang=zh-CN] .hero h1 .zh{display:block;font-size:clamp(2.8rem,5.7vw,5rem);letter-spacing:-.055em;line-height:1.08;color:var(--paper)}html[lang=zh-CN] .hero h1 .zh b{display:block;color:var(--acid);font-weight:inherit}.hero h1 .en{color:var(--paper)}html:not([lang=zh-CN]) .hero h1 .en b{display:block;font-weight:inherit;color:var(--acid)}
-@media(max-width:850px){.wrap{width:calc(100% - 42px)}.hero-inner{gap:30px;padding:66px 0 55px;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr)}.section{padding:55px 0}.content{padding:28px}.feature{min-height:0}.visual{min-height:280px}.about{gap:30px}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(3){padding-left:0;border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:650px){.wrap{width:calc(100% - 34px)}.top{min-height:65px;gap:12px}nav{gap:12px}.nav-link{display:none}.brand{font-size:1.1rem}.hero-inner{grid-template-columns:1fr;gap:30px;padding:56px 0 40px}.hero h1{font-size:clamp(3.1rem,12vw,4.8rem)}.hero p{margin:23px 0 25px;font-size:1rem}.terminal{width:min(100%,390px)}.terminal pre{font-size:.83rem}.section-head{display:block;margin-bottom:24px}.section-head p{margin-top:14px}.feature{grid-template-columns:1fr}.feature.reverse .visual{order:0}.visual,.reverse .visual{border-left:0;border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:14px 12px 27px}.content{padding:24px 22px}.visual svg{max-height:280px}.section{padding:46px 0}.workflow .section{padding:44px 0}.step{padding:21px 14px 24px 0}.step+.step{padding-left:15px}.step:nth-child(3){padding-left:0}.step svg{margin-bottom:11px}.step h3{font-size:1.15rem}.step p{font-size:.88rem}.about{grid-template-columns:1fr;gap:24px;padding:44px 0}.about-right{padding:20px}.bottom{align-items:start;flex-direction:column}.tag{font-size:.72rem}.actions{gap:8px}.btn{padding:12px 14px}.lang button{padding:7px 9px}}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}@media(max-width:330px){.brand svg{width:29px;height:29px}.brand{gap:7px}.top{gap:8px}.wrap{width:calc(100% - 24px)}.hero h1{font-size:2.7rem}.btn{padding:11px 12px;font-size:.85rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkfinch / Lab · Building with AI agents</title>
+  <meta name="description" content="Explore FreightLint, PERMA Frostline and the public guide to working with Muse, Antigravity and Codex at Inkfinch.">
+  <meta name="theme-color" content="#fbf7ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#132622" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" title="Inkfinch agent manifest" href="agents.json">
+  <link rel="help" href="AGENTS.md">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+  <noscript><style>.languages,.copy{display:none}html[lang] span.zh{display:block}</style></noscript>
 </head>
-<body>
-<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳至正文</span></a>
-<header><div class="wrap top">
-<a class="brand" href="#" aria-label="Inkfinch homepage"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M9 40h17L44 16H27zM34 40h13" stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Inkfinch<span class="muted" style="font-weight:420">/ Lab</span></a>
-<nav aria-label="Main navigation"><a class="nav-link" href="#work"><span class="en">Work</span><span class="zh">作品</span></a><a class="nav-link" href="#method"><span class="en">Method</span><span class="zh">方法</span></a><a class="nav-link" href="#about"><span class="en">About</span><span class="zh">关于</span></a><a class="nav-link" href="https://github.com/weishanyang0510-star">GitHub</a><div class="lang" aria-label="Language"><button id="en-switch" type="button" aria-pressed="true" lang="en">EN</button><button id="zh-switch" type="button" aria-pressed="false" lang="zh-CN">中文</button></div></nav>
-</div></header>
-<main id="main">
-<section class="hero"><div class="wrap hero-inner">
-<div><div class="mono eyebrow"><span class="en">Independent AI-assisted experiments</span><span class="zh">个人 AI 辅助实验作品集</span></div>
-<h1><span class="en">Building with AI.<b>Testing for real.</b></span><span class="zh">以 AI 构建，<b>以验证为准。</b></span></h1>
-<p><span class="en">A personal studio exploring useful software at the intersection of artificial intelligence, logistics and interactive experiences. Open projects, honest evidence and practical experiments.</span><span class="zh">一个探索人工智能、物流工具与交互体验交汇处的个人实验室。展示公开项目，重视可复验的证据与实际问题。</span></p>
-<div class="actions"><a href="#work" class="btn primary"><span class="en">Explore the lab</span><span class="zh">查看代表作品</span></a><a class="btn secondary" href="https://github.com/weishanyang0510-star"><span class="en">GitHub profile</span><span class="zh">GitHub 主页</span></a></div></div>
-<aside class="terminal" aria-label="Studio principles">
-<div class="termbar"><span>inkfinch / lab-notes</span><strong>FIELD / 01</strong></div>
-<pre><span class="dim">/* A studio working note */</span>
-<span class="cmd">input</span>   = <span class="en">real problems</span><span class="zh">真实问题</span>
-<span class="cmd">build</span>   = <span class="en">AI-assisted</span><span class="zh">AI 辅助</span>
-<span class="cmd">verify</span>  = <span class="en">reproducible</span><span class="zh">可复验</span>
-<span class="cmd">publish</span> = <span class="en">selected work</span><span class="zh">精选作品</span><span class="rule"></span><span class="ok">●</span> FreightLint
-<span class="ok">●</span> PERMA Frostline</pre>
-<div class="footnote"><span class="en">Methods, not performance claims.</span><span class="zh">这里展示方法，不承诺效果。</span></div>
-</aside></div></section>
+<body id="top">
+  <a href="#main" class="skip"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
+  <header class="wrap masthead">
+    <a class="brand" href="#top"><img src="art/mark.svg" width="44" height="44" alt="">Inkfinch <span>/ Lab</span></a>
+    <nav data-label="Main navigation|主导航" aria-label="Main navigation">
+      <a href="#work"><span class="en" lang="en">Projects</span><span class="zh" lang="zh-CN">作品</span></a>
+      <a href="#agents"><span class="en" lang="en">Agents</span><span class="zh" lang="zh-CN">团队</span></a>
+      <a href="#method"><span class="en" lang="en">Protocol</span><span class="zh" lang="zh-CN">协作协议</span></a>
+      <a href="#about"><span class="en" lang="en">About</span><span class="zh" lang="zh-CN">关于</span></a>
+    </nav>
+    <div class="utilities">
+      <a class="profile" href="https://github.com/weishanyang0510-star">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="languages" role="group" data-label="Language|语言" aria-label="Language">
+        <button type="button" id="en-switch" lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="zh-switch" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="intro">
+        <p class="kicker"><span class="en" lang="en">Independent software lab</span><span class="zh" lang="zh-CN">个人软件实验室</span></p>
+        <h1><span class="en" lang="en">Building with<br><em>AI agents.</em></span><span class="zh" lang="zh-CN">和 AI 一起，<br><em>把想法做出来。</em></span></h1>
+        <p class="lead"><span class="en" lang="en">I build small tools and simulations. Explore the projects, see how I divide the work with AI, and find out how I check the results.</span><span class="zh" lang="zh-CN">从检查运单到模拟雪地求生，我在这里分享我的公开作品，以及我如何与 AI 分工、交接和验证成果。</span></p>
+        <div class="actions">
+          <a class="button" href="#work"><span class="en" lang="en">Explore projects</span><span class="zh" lang="zh-CN">浏览作品</span><span aria-hidden="true">↓</span></a>
+          <a class="line-link" href="#agents"><span class="en" lang="en">Meet the agents</span><span class="zh" lang="zh-CN">认识团队</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="print portrait"><img src="art/finch.svg" width="640" height="500" fetchpriority="high" alt=""></div>
+    </section>
 
-<section id="work" class="section wrap"><div class="section-head"><div><div class="mono"><span class="en">Portfolio / Selected public projects</span><span class="zh">作品集 / 公开代表项目</span></div><h2><span class="en">Two different challenges.<br>One evidence-led approach.</span><span class="zh">两种不同挑战，<br>同一种证据导向方法。</span></h2></div><p><span class="en">From checking data before an import to designing an interactive simulation, each project has a concrete brief and a way to inspect the result.</span><span class="zh">从导入前检查数据，到构建交互式模拟，每个项目都有明确目标和可检查的成果。</span></p></div>
-<article class="feature">
-<div class="visual"><figure><svg viewBox="0 0 540 310" role="img" aria-label="Illustrative synthetic shipment validation preview" xmlns="http://www.w3.org/2000/svg">
-<rect x="12" y="11" width="516" height="282" rx="10" fill="#15232c" stroke="#43616a"/>
-<path d="M12 48h516" stroke="#43616a"/>
-<circle cx="30" cy="30" r="3.5" fill="#d9f986"/><circle cx="43" cy="30" r="3.5" fill="#648b93"/><circle cx="56" cy="30" r="3.5" fill="#648b93"/>
-<text x="76" y="35" fill="#cbdfdf" font-size="13" font-family="monospace">freightlint / sample.csv</text>
-<text x="28" y="76" fill="#a5e7e6" font-size="10" font-family="monospace" letter-spacing="2">VALIDATION SUMMARY</text>
-<rect x="28" y="89" width="148" height="55" rx="5" fill="#20343a"/><rect x="186" y="89" width="148" height="55" rx="5" fill="#20343a"/><rect x="344" y="89" width="168" height="55" rx="5" fill="#20343a"/>
-<text x="42" y="108" fill="#aab9bc" font-size="11" font-family="monospace">SAMPLE ROWS</text><text x="42" y="134" fill="#edf1ec" font-size="23" font-family="monospace">04</text>
-<text x="200" y="108" fill="#aab9bc" font-size="11" font-family="monospace">RULE CHECK</text><text x="200" y="132" fill="#d9f986" font-size="16" font-family="monospace">LOCAL</text>
-<text x="358" y="108" fill="#aab9bc" font-size="11" font-family="monospace">UPLOADS</text><text x="358" y="134" fill="#d9f986" font-size="23" font-family="monospace">00</text>
-<rect x="28" y="157" width="484" height="107" rx="4" fill="#101a21" stroke="#31464e"/>
-<path d="M28 180h484M28 209h484M28 238h484M142 157v107M322 157v107" stroke="#31464e"/>
-<g font-family="monospace" font-size="10" fill="#aab9bc"><text x="40" y="172">ORDER ID</text><text x="156" y="172">CHECK</text><text x="337" y="172">RESULT</text></g>
-<g font-family="monospace" font-size="12" fill="#dfeae7"><text x="40" y="198">DEMO-001</text><text x="156" y="198">Valid shipment</text><text x="40" y="227">DEMO-002</text><text x="156" y="227">Distinct split ID</text><text x="40" y="256">DEMO-003</text><text x="156" y="256">Missing destination</text></g>
-<g font-family="monospace" font-size="12"><text x="337" y="198" fill="#d9f986">✓ PASS</text><text x="337" y="227" fill="#d9f986">✓ PASS</text><text x="337" y="256" fill="#f6b77d">! REVIEW</text></g>
-</svg><figcaption><span class="en">Illustrative view · synthetic data</span><span class="zh">示意界面 · 合成数据</span></figcaption></figure></div>
-<div class="content"><ul class="tagrow"><li class="tag">JavaScript</li><li class="tag">CSV</li><li class="tag">MIT</li></ul><h3>FreightLint</h3><p><span class="en">A bilingual, offline-first spreadsheet checker for freight import workflows. It catches duplicate shipment keys, missing fields, impossible dates and invalid quantities. One validation engine powers both the browser version and Node.js CLI.</span><span class="zh">面向物流导入工作流的双语离线 CSV 检查工具，识别重复运单键、缺失字段、无效数量与不可能的日期。浏览器和 Node.js 命令行共用验证引擎。</span></p><div class="actions"><a href="https://weishanyang0510-star.github.io/freightlint/" class="btn primary"><span class="en">Try the checker</span><span class="zh">在线体验</span></a><a href="https://github.com/weishanyang0510-star/freightlint" class="btn secondary"><span class="en">View source</span><span class="zh">查看开源代码</span></a></div></div>
-</article>
-<article class="feature reverse"><div class="visual"><figure><svg viewBox="0 0 540 310" role="img" aria-label="Abstract illustration of a frostline strategy game's terrain and resource paths" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#2c454d"/></pattern><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#679ca2"/><stop offset="1" stop-color="#31535d"/></linearGradient></defs>
-<rect x="12" y="11" width="516" height="282" rx="10" fill="#15232c" stroke="#43616a"/>
-<rect x="25" y="26" width="490" height="250" fill="url(#grid)" rx="6"/>
-<g transform="translate(270 139) skewY(-14) rotate(27)">
-<rect x="-124" y="-124" width="248" height="248" fill="#253b46" stroke="#76999e" stroke-width="1.5"/>
-<path d="M-124 -74H124M-124 -25H124M-124 25H124M-124 74H124M-74 -124V124M-25 -124V124M25 -124V124M74 -124V124" stroke="#6f9aa2" stroke-width="1" opacity=".7"/>
-<g fill="url(#ice)" stroke="#b2d4d3" stroke-width="1.2"><path d="M-112 -83l13-34 17 34z"/><path d="M83 114l15-39 16 39z"/><path d="M-12 -80l12-32 16 32z"/><path d="M35 11l16-26 16 26z"/></g>
-<path d="M-99 -99H0V0H99V99" fill="none" stroke="#d9f986" stroke-width="5" stroke-linecap="square" stroke-dasharray="8 5"/>
-<g fill="#3a575e" stroke="#d9f986" stroke-width="2"><rect x="-22" y="-22" width="44" height="44" rx="4"/><rect x="83" y="83" width="32" height="32" rx="4"/><rect x="-115" y="-115" width="32" height="32" rx="4"/></g>
-<path d="M-12 3h24M0 -9v20" stroke="#d9f986" stroke-width="4"/>
-<circle cx="-99" cy="-99" r="6" fill="#d9f986"/><circle cx="99" cy="99" r="6" fill="#d9f986"/>
-</g><rect x="32" y="34" width="115" height="37" rx="4" fill="#101a21" stroke="#58757c"/><text x="43" y="49" fill="#aab9bc" font-size="9" font-family="monospace">TERRAIN MODEL</text><text x="43" y="64" fill="#d9f986" font-size="12" font-family="monospace">5 × 5 GRID</text>
-<rect x="400" y="225" width="108" height="42" rx="4" fill="#101a21" stroke="#58757c"/><text x="411" y="241" fill="#aab9bc" font-size="9" font-family="monospace">SIMULATION</text><text x="411" y="257" fill="#a5e7e6" font-size="12" font-family="monospace">OFFLINE</text>
-</svg><figcaption><span class="en">Concept illustration · not a game screenshot</span><span class="zh">概念示意图 · 非游戏截图</span></figcaption></figure></div>
-<div class="content"><ul class="tagrow"><li class="tag">Three.js</li><li class="tag">Simulation</li><li class="tag">Offline</li></ul><h3><span class="en">PERMA Frostline</span><span class="zh">PERMA 霜线营地</span></h3><p><span class="en">A browser-based survival and construction simulation with two maps, weather-driven resource constraints and grid-based planning. The public code repository documents offline operation, rules, automated testing and accessibility fallbacks.</span><span class="zh">以资源限制、天气事件、网格建设为核心的浏览器生存建造模拟。公开代码仓库记录了离线运行方式、规则、自动化测试以及降级模式。</span></p><div class="actions"><a href="https://github.com/weishanyang0510-star/perma-frostline" class="btn primary"><span class="en">Explore repository</span><span class="zh">查看公开仓库</span></a></div></div>
-</article>
-</section>
-<section class="workflow" id="method"><div class="wrap section"><div class="section-head"><div><div class="mono"><span class="en">How the lab works</span><span class="zh">实验室工作方法</span></div><h2><span class="en">From hypothesis to proof.</span><span class="zh">从设想到可验证结果。</span></h2></div><p><span class="en">AI is part of the toolkit, not a substitute for careful scope and verification.</span><span class="zh">AI 是工具的一部分，并不代替清晰的边界与验证。</span></p></div><div class="steps">
-<div class="step"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="7"/><circle cx="18" cy="18" r="1" fill="currentColor"/></svg><h3><span class="en">Define</span><span class="zh">定义</span></h3><p><span class="en">Start with a real problem, a clear audience and explicit constraints.</span><span class="zh">明确真实问题、使用对象和项目边界。</span></p></div>
-<div class="step"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l14 8v14l-14 8-14-8V11zM4 11l14 8 14-8M18 19v14"/></svg><h3><span class="en">Build</span><span class="zh">构建</span></h3><p><span class="en">Use AI assistance to prototype, iterate and document the implementation.</span><span class="zh">用 AI 辅助原型实现、迭代与记录开发过程。</span></p></div>
-<div class="step"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="4" width="28" height="28" rx="4"/><path d="m10 18 6 6 11-13"/></svg><h3><span class="en">Verify</span><span class="zh">验证</span></h3><p><span class="en">Test against known examples. Describe what worked, and what hasn't been tested.</span><span class="zh">用已知样例与测试核查效果，明确未验证的部分。</span></p></div>
-<div class="step"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h16l6 6v22H8zM24 4v7h6M13 16h12M13 22h12M13 28h8"/></svg><h3><span class="en">Share</span><span class="zh">分享</span></h3><p><span class="en">Share selected public work with source, documentation and appropriate disclosure.</span><span class="zh">对精选公开作品提供代码、文档和适当的 AI 使用说明。</span></p></div></div></div></section>
-<section id="about" class="wrap about"><div><div class="mono"><span class="en">About the lab</span><span class="zh">关于实验室</span></div><h2><span class="en">Curiosity, made concrete.</span><span class="zh">把好奇心变成具体作品。</span></h2><p><span class="en">Inkfinch is a personal space for learning through building. The focus is on lightweight software, reproducibility and clear public documentation. These projects are independent experiments, not claims of commercial adoption or guaranteed performance.</span><span class="zh">Inkfinch 是一个以实践探索与学习的个人空间，关注轻量软件、可复验性及透明的公开文档。这里的项目属于独立实验，并不代表商业采用或承诺性能收益。</span></p></div><aside class="about-right"><h3><span class="en">Explore more on GitHub</span><span class="zh">在 GitHub 继续探索</span></h3><p><a href="https://github.com/weishanyang0510-star">@weishanyang0510-star</a></p><p><span class="en">This portfolio is made with static HTML and CSS and intentionally contains no tracking, backend or external scripts.</span><span class="zh">此作品集由静态 HTML 和 CSS 构建，没有追踪、后端或外部脚本。</span></p><a href="https://github.com/weishanyang0510-star" class="btn secondary"><span class="en">Visit GitHub</span><span class="zh">访问个人 GitHub</span></a></aside></section>
-</main>
-<footer class="footer"><div class="wrap bottom"><span>Inkfinch / Lab · <span class="en">AI-assisted creative practice</span><span class="zh">AI 辅助创作与实验</span></span><a href="#main"><span class="en">Back to top</span><span class="zh">回到顶部</span></a></div></footer>
-<script>
-(function(){
-const en=document.getElementById('en-switch'),zh=document.getElementById('zh-switch');
-function change(lang){ const isZh=lang==='zh-CN'; document.documentElement.lang=lang; en.setAttribute('aria-pressed',String(!isZh)); zh.setAttribute('aria-pressed',String(isZh));document.title=isZh?'Inkfinch / Lab — AI 作品集':'Inkfinch — AI field notes'; }
-en.addEventListener('click',()=>change('en'));zh.addEventListener('click',()=>change('zh-CN'));
-if(navigator.language && navigator.language.toLowerCase().startsWith('zh')) change('zh-CN');
-})();
-</script>
+    <section class="wrap work" id="work">
+      <div class="heading">
+        <h2><span class="en" lang="en">Selected projects</span><span class="zh" lang="zh-CN">精选作品</span></h2>
+        <a class="line-link" href="https://github.com/weishanyang0510-star?tab=repositories"><span class="en" lang="en">All repositories</span><span class="zh" lang="zh-CN">全部仓库</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="projects">
+        <article>
+          <a class="print cover" href="https://weishanyang0510-star.github.io/freightlint/" aria-label="Try FreightLint" data-label="Try FreightLint|体验 FreightLint">
+            <img src="art/freight.svg" width="660" height="310" alt="">
+          </a>
+          <p class="caption"><span class="en" lang="en">Logistics tool &nbsp; / &nbsp; JavaScript · CSV</span><span class="zh" lang="zh-CN">物流工具 &nbsp; / &nbsp; JavaScript · CSV</span></p>
+          <h3>FreightLint</h3>
+          <p><span class="en" lang="en">Check a freight spreadsheet locally before importing it. Try the built-in sample to spot a duplicate shipment and an impossible date, February 30.</span><span class="zh" lang="zh-CN">在本地检查待导入的运单表格。点「试试问题示例」，找出重复运单和不存在的 2 月 30 日。</span></p>
+          <div class="actions">
+            <a class="line-link" href="https://weishanyang0510-star.github.io/freightlint/"><span class="en" lang="en">Try the checker</span><span class="zh" lang="zh-CN">体验检查器</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/weishanyang0510-star/freightlint"><span class="en" lang="en">Source code</span><span class="zh" lang="zh-CN">查看源码</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <a class="print cover" href="https://github.com/weishanyang0510-star/perma-frostline" aria-label="PERMA Frostline on GitHub" data-label="PERMA Frostline on GitHub|PERMA 霜线营地的 GitHub 仓库">
+            <img src="art/frost.svg" width="660" height="310" alt="">
+          </a>
+          <p class="caption"><span class="en" lang="en">Survival simulation &nbsp; / &nbsp; Three.js · Offline</span><span class="zh" lang="zh-CN">生存模拟 &nbsp; / &nbsp; Three.js · 离线</span></p>
+          <h3><span class="en" lang="en">PERMA Frostline</span><span class="zh" lang="zh-CN">PERMA 霜线营地</span></h3>
+          <p><span class="en" lang="en">Can you keep a camp warm through a storm? Plan heat routes across two maps in this offline browser game. The repository includes setup instructions and a guide to the rules.</span><span class="zh" lang="zh-CN">暴风雪来了，营地还能保持温暖吗？在两张地图上规划供热线路。前往仓库查看玩法和启动说明，下载后即可在浏览器中离线体验。</span></p>
+          <div class="actions">
+            <a class="line-link" href="https://github.com/weishanyang0510-star/perma-frostline"><span class="en" lang="en">Repository &amp; game guide</span><span class="zh" lang="zh-CN">查看仓库与玩法</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="agents" class="team">
+      <div class="wrap split">
+        <div>
+          <p class="kicker"><span class="en" lang="en">Suggested roles</span><span class="zh" lang="zh-CN">建议分工</span></p>
+          <h2><span class="en" lang="en">Who does what</span><span class="zh" lang="zh-CN">谁来做什么</span></h2>
+          <p><span class="en" lang="en">I set the scope and decide what passes review. These roles describe how I’d divide the work. I check each tool’s access before handing anything over.</span><span class="zh" lang="zh-CN">我确定范围，也负责最终验收。下面是我建议的分工，每次交接前都要先核对工具当前能做什么、能访问什么。</span></p>
+          <a class="line-link" href="agents.json"><span class="en" lang="en">Agent manifest</span><span class="zh" lang="zh-CN">角色清单</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="roles">
+          <details open>
+            <summary><strong>Muse</strong><span class="en" lang="en">Research &amp; writing</span><span class="zh" lang="zh-CN">研究与写作</span></summary>
+            <p><span class="en" lang="en">Start with a question and its audience. Check public sources, draft the brief and turn success criteria into things a reviewer can test.</span><span class="zh" lang="zh-CN">从问题和读者出发，核查公开资料，起草需求与文案，把成功条件写成可以逐项验证的标准。</span></p>
+          </details>
+          <details>
+            <summary><strong>Antigravity</strong><span class="en" lang="en">Design &amp; prototyping</span><span class="zh" lang="zh-CN">设计与原型</span></summary>
+            <p><span class="en" lang="en">Turn the brief and copy into an interactive prototype. Show how it behaves on small and large screens, then pass the interaction notes to Codex.</span><span class="zh" lang="zh-CN">根据需求和文案制作交互原型，检查大小屏上的视觉表现，再把交互细节交给 Codex。</span></p>
+          </details>
+          <details>
+            <summary><strong>Codex</strong><span class="en" lang="en">Code &amp; verification</span><span class="zh" lang="zh-CN">开发与验证</span></summary>
+            <p><span class="en" lang="en">Implement the approved change. Run tests against each criterion and return the code, reproduction steps and any gaps to the owner.</span><span class="zh" lang="zh-CN">在已确认的范围内编写代码，逐条执行测试，把代码、复验步骤和未验证项交给负责人。</span></p>
+          </details>
+          <details>
+            <summary><strong><span class="en" lang="en">Owner</span><span class="zh" lang="zh-CN">负责人</span></strong><span class="en" lang="en">Human review</span><span class="zh" lang="zh-CN">人工验收</span></summary>
+            <p><span class="en" lang="en">I check the evidence, ask for changes when needed and decide whether to accept the work. I approve any release separately.</span><span class="zh" lang="zh-CN">我核实证据，提出修改要求，决定是否验收。发布需要我另行授权。</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="wrap split protocol">
+      <div>
+        <p class="kicker"><span class="en" lang="en">Protocol &nbsp; / &nbsp; v1.0.0</span><span class="zh" lang="zh-CN">协作协议 &nbsp; / &nbsp; v1.0.0</span></p>
+        <h2><span class="en" lang="en">How work changes hands</span><span class="zh" lang="zh-CN">如何交接与验收</span></h2>
+        <p><span class="en" lang="en">Read the public formats below, then pass the brief between tools by hand. Automatic dispatch is still a proposal. This site stores no tasks and offers no execution API.</span><span class="zh" lang="zh-CN">这里提供只读的公开文档与数据格式，任务由人手动交接。自动派单仍在规划中。本站不保存任务，也不提供执行 API。</span></p>
+        <p><span class="en" lang="en">Acceptance records a review. Publishing, sending messages, spending money or making destructive changes each requires specific approval from the owner. A web subscription alone gives no API access.</span><span class="zh" lang="zh-CN">验收只记录审核结论。发布、对外发送、付费或破坏性操作都须由负责人分别明确授权。网页订阅本身不授予 API 权限。</span></p>
+        <div class="actions">
+          <a class="line-link" href="AGENTS.md"><span class="en" lang="en">Read AGENTS.md</span><span class="zh" lang="zh-CN">阅读 AGENTS.md</span><span aria-hidden="true">↗</span></a>
+          <button class="copy text-link" type="button" hidden><span class="en" lang="en">Copy manifest URL</span><span class="zh" lang="zh-CN">复制清单网址</span></button>
+        </div>
+        <span class="feedback" role="status"></span>
+      </div>
+      <div class="example">
+        <p class="caption"><span class="en" lang="en">Synthetic example</span><span class="zh" lang="zh-CN">纯合成示例</span></p>
+        <h3><span class="en" lang="en">A bilingual field guide</span><span class="zh" lang="zh-CN">一本双语自然图鉴</span></h3>
+        <ol>
+          <li>
+            <h4><span class="en" lang="en">Antigravity hands off to Codex</span><span class="zh" lang="zh-CN">Antigravity 交给 Codex</span></h4>
+            <p><span class="en" lang="en">The reader should be able to switch between “Birds” and “鸟类” with a keyboard. The page language must change, too.</span><span class="zh" lang="zh-CN">读者要能通过键盘在「Birds」与「鸟类」之间切换，网页的语言标记也应同步更新。</span></p>
+            <div class="actions">
+              <a href="examples/handoff.json"><span class="en" lang="en">Handoff JSON</span><span class="zh" lang="zh-CN">交接 JSON</span></a>
+              <a href="schemas/handoff.schema.json"><span class="en" lang="en">Handoff schema</span><span class="zh" lang="zh-CN">交接规范</span></a>
+            </div>
+          </li>
+          <li>
+            <h4><span class="en" lang="en">Codex builds and tests</span><span class="zh" lang="zh-CN">Codex 实现与测试</span></h4>
+            <p><span class="en" lang="en">After scope approval, Codex tests Tab, Enter and Space, checks the language tag and submits the observations for review. If blocked, record the reason and the next step.</span><span class="zh" lang="zh-CN">范围确认后，用 Tab、Enter 和空格测试切换，检查语言标记，将观察结果交给负责人。若受阻，记录原因与下一步。</span></p>
+          </li>
+          <li>
+            <h4><span class="en" lang="en">The owner reviews the evidence</span><span class="zh" lang="zh-CN">负责人核对证据</span></h4>
+            <p><span class="en" lang="en">Both checks pass in this example. Any missing evidence sends the work back for changes. Release still needs approval.</span><span class="zh" lang="zh-CN">本例中两项均通过。证据有缺口就退回修改。发布仍需单独批准。</span></p>
+            <div class="actions">
+              <a href="examples/acceptance.json"><span class="en" lang="en">Review JSON</span><span class="zh" lang="zh-CN">验收 JSON</span></a>
+              <a href="schemas/acceptance.schema.json"><span class="en" lang="en">Review schema</span><span class="zh" lang="zh-CN">验收规范</span></a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="wrap about">
+      <h2><span class="en" lang="en">About Inkfinch</span><span class="zh" lang="zh-CN">关于 Inkfinch</span></h2>
+      <div>
+        <p><span class="en" lang="en">Inkfinch is my personal software lab. My aim is to leave enough evidence with each experiment for someone else to try it, inspect the code and repeat the checks.</span><span class="zh" lang="zh-CN">Inkfinch 是我的个人软件实验室。我希望每个实验都能留下足够的依据，让其他人能亲手试用、查看源码、复现测试。</span></p>
+        <p><span class="en" lang="en">This static site uses original illustrations, synthetic examples and public project links. No analytics or third-party scripts.</span><span class="zh" lang="zh-CN">本站使用原创插画、合成示例和公开作品链接。纯静态页面，无统计追踪或第三方脚本。</span></p>
+        <a class="line-link" href="https://github.com/weishanyang0510-star">@weishanyang0510-star <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Inkfinch / Lab</span>
+    <a href="README.md">README</a>
+    <a href="agents.json">agents.json</a>
+    <a href="#top"><span class="en" lang="en">Back to top</span><span class="zh" lang="zh-CN">回到顶部</span> ↑</a>
+  </footer>
+  <noscript><p class="wrap">JavaScript is off. Both languages are shown. / 已同时显示中英文。</p></noscript>
 </body>
 </html>
