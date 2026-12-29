@@ -1,0 +1,31 @@
+PASS 01 Independent scenery viewer and identical assets
+PASS 02 Bounds and immutable rest
+Peak energy drift 0.353322 J/kg
+PASS 03 Fixed radius, tangent and energy drift over all five swings
+PASS 04 Release retains tangent velocity
+PASS 05 Wind is local, has sign and leaves vertical motion unchanged
+PASS 06 Canopy timing and linear drag
+PASS 07 Ring intersection and miss classification
+PASS 08 One-time drum contact and unspent substep
+PASS 09 Moving ferry sampled on arrival
+PASS 10 A centred arrival can be too fast
+PASS 11 Missing the second drum and leaving the course
+PASS 12 One, two and three star grades
+初弦 144 0.0520 -9.0703 3
+引潮 143 0.1394 -5.2812 3
+鸣鼓 234 0.0707 -5.1253 3
+穿岚 223 0.1636 -5.0351 3
+双响 233 0.0524 -4.4628 3
+PASS 13 Five golden landings
+PASS 14 Two-drum chronological trace
+PASS 15 One tick changes outcome on the fifth course
+PASS 16 Freeze after both terminal conditions
+1 fail / 1 / 2 / 3 stars 6079 / 197 / 178 / 107
+2 fail / 1 / 2 / 3 stars 6456 / 51 / 32 / 22
+3 fail / 1 / 2 / 3 stars 6480 / 22 / 28 / 31
+4 fail / 1 / 2 / 3 stars 6508 / 15 / 22 / 16
+5 fail / 1 / 2 / 3 stars 6544 / 7 / 5 / 5
+Total 32067 / 292 / 265 / 181
+PASS 17 Exhaustive discrete simulation against replay
+PASS 18 Every last-course gold option
+PASS total 18

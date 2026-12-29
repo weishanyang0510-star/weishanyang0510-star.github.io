@@ -1,49 +1,34 @@
-# Inkfinch / Lab
+# 风弦引灯 ｜ WINDLACE
 
-[English homepage](https://weishanyang0510-star.github.io/?lang=en) · [中文主页](https://weishanyang0510-star.github.io/?lang=zh) · [Agent guide / 协作指南](AGENTS.md) · [Manifest / 角色清单](agents.json)
+给一盏灯设定松绳时刻、风向和开伞延时。看它沿摆线切线飞出，穿过灯环、击响弹鼓，再追上河里的渡船。五道渡口组成一道完整的专家物理解谜开发题。
 
-A personal lab for building small software tools and interactive experiments with AI. Each public project gives visitors a way to try the idea and inspect how it works.
+### 试玩
 
-一个用 AI 制作轻量工具和交互实验的个人实验室。每个公开项目都提供实际体验和检查实现的入口。
+解压后用 Google Chrome 打开 reference/index.html。第一渡点七次松绳栏的加号，调到 77，保持静风和不开伞。按空格开始。第 144 步应看到三星。右下角标注 Three.js / 3D 时为立体模型，浏览器禁用 WebGL 2 时使用 Canvas 2D 简图。
 
-## Projects / 公开作品
+- 左右方向键逐步调节松绳，A、S、D 依次选择左风、静风、右风。上下方向键以五步为单位调节开伞延时。也可直接拖动滑块或点按按钮。
+- 空格试飞、暂停、继续。暂停时按句点单步。R 回到该渡出发状态，保留参数。试飞中不能改参数。结算后可重播原参数或调整后试飞。虚线表示上一条保留轨迹，亮点表示本次轨迹。
+- 点击顶部按钮自由选渡，半速便于观察碰撞。静音也能完成全部关卡。最好成绩存于本机。若浏览器不允许在本地文件中写入存储，当前页面内仍可玩完五渡，刷新后记录可能丢失。
 
-- **[FreightLint](https://weishanyang0510-star.github.io/freightlint/)** · [Source / 源码](https://github.com/weishanyang0510-star/freightlint)<br>
-  Run the built-in sample to find a duplicate shipment and an invalid date. Check CSV files locally in the browser or with the Node.js CLI.<br>
-  点击「试试问题示例」，找到重复运单和无效日期。浏览器和 Node.js 命令行都支持本地检查。
-- **[PERMA Frostline / 霜线营地](https://github.com/weishanyang0510-star/perma-frostline)**<br>
-  Download and unzip the repository. Open `reference/index.html` in Chrome to plan a settlement and inspect incoming storms offline.<br>
-  下载并完整解压仓库，用 Chrome 打开 `reference/index.html`，离线规划营地、查看风暴预报。
+### 发题
 
-## For agents / 给 Agent 的入口
+只需发 BRIEF.md 和 starter 目录。独立打开 starter/index.html，可查看摆架、灯笼、灯环、渡船、风带和弹鼓的相对位置。模型与地图均在包内，不含移动判定或通关答案。reference 是可玩答案，PLAYTEST.md 为操作与评分说明。qa 中的脚本直接验证参考工程，其他答案可按评分表逐项人工或由 Agent 核验。
 
-Read [agents.json](https://weishanyang0510-star.github.io/agents.json) first. Use `roles` to select a proposed collaborator, `interface` to locate the files, `workflow.transitions` to check the next state and `permissions` to identify actions needing separate approval. Resolve relative paths against `home`.
+### 运行及复验
 
-先读 [agents.json](agents.json)。按 `roles` 选择建议协作者，按 `interface` 找到交接与验收文件，用 `workflow.transitions` 核对状态转换，用 `permissions` 确认哪些操作需要另行批准。以 `home` 为基准解析相对路径。
+实测 macOS 26.5.1，Google Chrome 159.0.8154.113，Three.js 0.160.1，Node.js 24.24.0，Python 3.12.14，Playwright 1.66.1。两个网页均可用 file 协议离线打开，不需服务器、密钥或构建。Node 和 Python 仅用于测试。首次安装测试工具可能需联网。浏览器脚本使用本机已安装的 Chrome。
 
-Muse can draft a sourced brief, Antigravity can prototype an interaction and Codex can implement and test it. These are suggested roles. Check actual access in each session. The human owner sets scope, reviews the evidence and approves any publication separately.
+在解压根目录执行以下命令。已具备测试环境时可省略创建虚拟环境与安装步骤。
 
-建议由 Muse 整理资料和需求，Antigravity 制作交互原型，Codex 实现与测试。实际可用工具和权限要在当次会话确认。负责人确定范围、核对证据，并另行批准发布。
+```sh
+shasum -a 256 -c SHA256SUMS
+node qa/check.cjs
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install playwright==1.66.1
+python3 qa/browser.py
+```
 
-| Record / 记录 | JSON Schema 2020-12 | Synthetic example / 合成示例 |
-| --- | --- | --- |
-| Handoff / 交接 | [handoff.schema.json](schemas/handoff.schema.json) | [handoff.json](examples/handoff.json) |
-| Owner review / 人工验收 | [acceptance.schema.json](schemas/acceptance.schema.json) | [acceptance.json](examples/acceptance.json) |
+应看到 33 项 OK、PASS total 18 和 PASS all。页面复测结果会写入 ui-results，可用首个位置参数指定其他输出目录。evidence/check.txt 和 evidence/browser.json 为制作时基线。图 01 至 04 依次为桌面开局、穿环、开伞与通关。图 05 和 06 为触摸模拟，图 07 为简图，图 08 为失败，图 09 为独立起始工程。图像受字体和显卡影响，复测以行为和读数为准。
 
-The [guide](AGENTS.md) explains blocked work, revision requests, cross-record checks and authority. Only public materials and fictional examples belong here. Keep real handoffs out of the repository.
-
-[协作指南](AGENTS.md) 说明如何处理阻塞、退回修改、跨记录核对和授权。本仓库只放公开资料与虚构示例，真实交接记录不入库。
-
-**Available today / 当前可用**<br>
-Static files over HTTP GET and manual handoffs. No task storage or execution API. Web subscriptions do not confer API access. Automatic routing is a proposal only.<br>
-通过 HTTP GET 读取静态文件，由人手动交接。本站不保存任务，也不提供执行 API。网页订阅不等于 API 权限，自动派单仍在规划中。
-
-## Preview and check / 预览与检查
-
-Open `index.html` directly or serve the repository root, for example with `python3 -m http.server 8000 --bind 127.0.0.1`. Visit `http://127.0.0.1:8000/`. Check both languages, keyboard navigation, narrow and wide layouts, project links and examples before publishing.
-
-直接打开 `index.html`，或在仓库根目录运行上面的命令预览。发布前检查双语切换、键盘导航、窄屏与宽屏、作品链接和合成示例。
-
-The site uses native HTML, CSS, JavaScript and original SVG illustrations. No build, external scripts, analytics or paid services. GitHub Pages serves the root of `main` with `.nojekyll`.
-
-网站使用原生 HTML、CSS、JavaScript 和原创 SVG 插画，无构建步骤、外部脚本、统计追踪或付费依赖。GitHub Pages 从 `main` 根目录发布，保留 `.nojekyll`。
+DESIGN.md 记录制作轨迹与自动试玩。RIGHTS.md 和两个入口的 lib 目录提供素材来源与授权。

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风弦引灯 ｜ WINDLACE</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><div class="brand"><i></i><h1>风弦引灯</h1><span>WINDLACE</span></div>
+<div class="buttons"><button id="rate">常速 ×1</button><button id="audio">声音 关</button><button id="reset">复位 R</button></div></header>
+<nav aria-label="选择渡口"></nav>
+<section id="stage" aria-label="摆灯物理试验场">
+<div class="summary"><span id="progress"></span><span id="score"></span><span id="measure"></span></div>
+<div id="phase"></div><div id="dock"></div>
+<div id="result" hidden><span></span><b></b><p></p></div>
+</section>
+<div class="row"><span id="tip" role="status"></span><span id="best"></span></div>
+<div class="panel">
+<div class="box"><label class="line" for="cut">松绳步数<strong id="when"></strong></label><div class="tune">
+<button id="minus" aria-label="提前松绳">−</button><input id="cut" type="range" min="30" max="110" value="70"><button id="plus" aria-label="推迟松绳">+</button></div></div>
+<div class="box" id="wind"><div class="line">风带方向<strong id="force"></strong></div><div class="tune">
+<button id="west">← 左</button><button id="still">静风</button><button id="east">右 →</button></div></div>
+<div class="box"><label class="line" for="brake">松绳后开伞<strong id="delay"></strong></label><div class="tune">
+<button id="sooner" aria-label="提前开伞">−</button><input id="brake" type="range" min="0" max="130" value="0" step="5"><button id="later" aria-label="延后开伞">+</button></div></div>
+<button id="go"><span>试飞</span><small>空格</small></button>
+</div>
+<div class="foot"><div class="buttons"><button id="step">单步 .</button><button id="again">重播</button><button id="ghost">轨迹 开</button><button id="next">下一渡</button></div><div>穿环 · 击鼓 · 轻落渡船</div><div id="badge"></div></div>
+<details id="guide"><summary>操作与判定</summary>
+<p>摆灯从左侧静止释放。先调好松绳时机、风向和开伞延时，再按空格。最初可以试第 77 步松绳，静风、不开伞。看灯芯位置，过低可尝试晚点松绳。</p>
+<p>顺序穿过所有灯环。弹鼓必须从上方依次击中。风只在半透明风带内生效。开伞后阻力增大，水平速度衰减更快。延时 0 表示不开伞。</p>
+<p>灯芯到甲板高度时，离船心不超过 1.04 米且下降速度不超过规定值即可过关。落点误差不超过 0.52 米得两星，不超过 0.21 米且下降速度不超过上限的九成得三星。</p>
+<p>左右键调松绳，上下键调开伞，A、S、D 选择左、静、右风。空格开始或暂停，句点单步，R 复位。重播复现本次参数，修改参数后可用半透明线对比上次轨迹。半速不改变逻辑步长。</p>
+</details>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="sky.js"></script>
+<script src="river.js"></script>
+<script src="dynamics.js"></script>
+<script src="pilot.js"></script>
+</html>

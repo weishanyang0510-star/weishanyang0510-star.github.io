@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风弦引灯 ｜ 渡口勘景</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><div class="brand"><i></i><h1>风弦引灯</h1><span>渡口勘景</span></div><span id="badge"></span></header>
+<nav></nav>
+<div id="stage"><div class="tag" id="tag"></div></div>
+<div class="study"><label for="angle">预览摆角</label><input id="angle" type="range" min="-80" max="80"><strong id="degree"></strong><select id="fan" aria-label="风带"><option value="0">静风</option><option value="1">右风</option><option value="-1">左风</option></select></div>
+<p>此页预览几何与场景参数。摆角仅用于查看模型，渡船显示在航程中心。请按原始需求实现物理模拟和玩法。</p>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="sky.js"></script>
+<script src="river.js"></script>
+<script>
+const id=k=>document.getElementById(k),show=river(id('stage'));
+let i=0;
+function draw(){
+ const m=Sky.levels[i],v=Number(id('angle').value),a=v*Math.PI/180;
+ id('degree').textContent=v+'°';
+ id('tag').textContent=m.name+' · 绳长 '+m.length+' 米 · '+m.gates.length+' 环 · '+m.pads.length+' 鼓';
+ show({i,t:0,cut:1,angle:a,x:Sky.anchor[0]+m.length*Math.sin(a),y:Sky.anchor[1]-m.length*Math.cos(a),boat:m.boat,gate:0,bounce:0,study:true,wind:Number(id('fan').value),vx:0})
+}
+Sky.levels.forEach((m,j)=>{
+ const b=document.createElement('button');b.id='g'+j;b.textContent=m.name;
+ b.onclick=()=>{i=j;id('angle').value=m.angle;Sky.levels.forEach((_,a)=>id('g'+a).setAttribute('aria-pressed',a===j));draw()};
+ document.querySelector('nav').append(b)
+});
+id('angle').oninput=id('fan').onchange=window.onresize=draw;
+id('g0').click()
+</script>
+</html>

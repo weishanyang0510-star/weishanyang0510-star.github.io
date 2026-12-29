@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
-  <title>Inkfinch</title>
-  <path fill="#f18643" d="M9 20c0-13 23-19 31-3l6 21C28 57 8 44 9 20"/>
-  <path fill="#183f37" d="M0 24l9-7C15 3 35 3 41 23l18 28c-16 0-36-9-36-24-1-11-11-15-14-3z"/>
-  <path fill="#fff4da" d="M18 17q13-7 19 7l-7 1q-8 3-2 14l-9-10z"/>
-  <circle cx="18" cy="20" r="4.4" fill="#15322e"/>
-  <path fill="none" stroke="#fce5b5" stroke-width="3" d="m31 32 11-2m-6 8 10-2"/>
-</svg>
